@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ajudando o Papai Noel — Entrelinhas</title>
+  <style>
+    :root {
+      --bg-sky: #132237;
+      --snow: #ffffff;
+      --red: #c93b2b;
+      --green: #24583b;
+      --gold: #d4af37;
+      --dark: #1e252b;
+      --card-bg: #fffbf5;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at top, #223b5e 0%, var(--bg-sky) 70%);
+      color: var(--dark);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      gap: 14px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 560px;
+      background: var(--card-bg);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+      border: 3px solid var(--gold);
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.45rem;
+      color: var(--red);
+    }
+
+    header p {
+      margin: 6px 0 0;
+      font-size: 0.95rem;
+      color: #49545c;
+    }
+
+    .hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: #f3ece1;
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .board-wrap {
+      position: relative;
+      background: #e8f1f8;
+      border-radius: 18px;
+      padding: 12px;
+      border: 2px solid #c9d9e6;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+
+    .cell {
+      aspect-ratio: 1 / 1;
+      border-radius: 12px;
+      background: var(--snow);
+      border: 2px solid #d5e2ec;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.55rem;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .cell.wall {
+      background: var(--green);
+      border-color: #193f2a;
+      color: #dcefe3;
+    }
+
+    .cell.path-visited {
+      background: #f6f9fc;
+    }
+
+    .cell.chimney {
+      background: #ffe8d6;
+      border-color: var(--red);
+    }
+
+    .cell.tree {
+      background: #e4f4ea;
+      border-color: var(--green);
+    }
+
+    .cell.player {
+      background: #fff3cd;
+      border-color: var(--gold);
+      transform: scale(1.05);
+      box-shadow: 0 4px 12px rgba(212, 175, 55, 0.45);
+    }
+
+    .controls {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(3, 64px);
+      grid-template-rows: repeat(2, 54px);
+      justify-content: center;
+      gap: 8px;
+    }
+
+    button.dir {
+      border: none;
+      border-radius: 14px;
+      background: var(--red);
+      color: #fff;
+      font-size: 1.3rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #8f261b;
+    }
+
+    button.dir:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #8f261b;
+    }
+
+    .up { grid-column: 2; grid-row: 1; }
+    .left { grid-column: 1; grid-row: 2; }
+    .down { grid-column: 2; grid-row: 2; }
+    .right { grid-column: 3; grid-row: 2; }
+
+    .actions {
+      margin-top: 14px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    button.secondary {
+      border: 2px solid var(--green);
+      background: #fff;
+      color: var(--green);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 18, 30, 0.7);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--card-bg);
+      border-radius: 22px;
+      padding: 26px 22px;
+      max-width: 380px;
+      width: 100%;
+      text-align: center;
+      border: 3px solid var(--gold);
+    }
+
+    .modal-card h2 {
+      margin: 0 0 8px;
+      color: var(--green);
+    }
+
+    .modal-card p {
+      margin: 0 0 18px;
+      line-height: 1.5;
+    }
+
+    .modal
